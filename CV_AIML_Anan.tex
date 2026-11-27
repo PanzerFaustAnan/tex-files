@@ -1,0 +1,504 @@
+%
+% Ahmed Anan — CV (AI/ML/Data Science track)
+%
+
+\documentclass[a4paper,11pt]{article}
+
+% Package imports (trimmed to only what's actually used)
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{tikz} % round photo
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+
+
+
+% Color definitions
+\definecolor{darkblue}{RGB}{0,0,139}
+
+% Page layout
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
+\setlength{\footskip}{5pt}
+
+% Hyperlink setup
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+}
+
+% URL style
+\urlstyle{same}
+
+% Text alignment
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
+  }
+}
+
+\newcommand{\resumePOR}[3]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}}
+    \end{tabular*}
+    \vspace{-2mm}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#4}} \\
+        \textit{\footnotesize{#3}} &  \footnotesize{#2}\\
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#3}} \\
+        \footnotesize{\textit{#2}} & \footnotesize{#4}
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=0.5mm]}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2mm}}
+
+% Icon sizing
+\newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
+
+% Font: Palatino-like serif
+\newcommand{\headerfontiii}{\fontfamily{ppl}\selectfont}
+
+% -------------------------------------------------------------
+% round photo
+
+\newcommand{\roundphoto}[3]{%
+  \begin{tikzpicture}
+    \begin{scope}
+      \clip (0,0) circle (#1);
+      \node at (0,0) {\includegraphics[width=#2]{#3}};
+    \end{scope}
+    \draw[line width=0.5pt, gray] (0,0) circle (#1);
+  \end{tikzpicture}}
+
+\begin{document}
+\headerfontiii
+% -------------------------------------------------------------
+
+
+
+% -------------------------------------------------------------
+% Header
+% -------------------------------------------------------------
+
+% \noindent
+% \begin{minipage}[c]{0.80\textwidth}
+% \begin{center}
+%     {\Huge\textbf{Ahmed Anan}}\\[3pt]
+%     \small{
+%     \href{tel:+8801614370880}{+8801614370880} \,|\,
+%     \href{mailto:ahmedanan.work@gmail.com}{ahmedanan.work@gmail.com} \,|\,
+%     Dhaka, Bangladesh\\[2pt]
+%     \socialicon{\faLinkedin} \href{https://www.linkedin.com/in/anan17}{linkedin.com/in/anan17} \,|\,
+%     \socialicon{\faGithub} \href{https://github.com/PanzerFaustAnan?tab=repositories}{github.com/PanzerFaustAnan}
+%     }
+% \end{center}
+% \end{minipage}%
+% \hfill
+% \begin{minipage}[c]{0.16\textwidth}
+% \hfill\roundphoto{1.1cm}{2.2cm}{Ahmed_Anan.png}
+% \end{minipage}
+% \vspace{-4mm}
+
+% -------------------------------------------------------------
+
+\begin{center}
+    {\Huge\textbf{Ahmed Anan}}
+\end{center}
+\vspace{-6mm}
+
+\begin{center}
+    \small{
+    \href{tel:+8801614370880}{+8801614370880} \,|\,
+    \href{mailto:ahmedanan.work@gmail.com}{ahmedanan.work@gmail.com} \,|\,
+    Dhaka, Bangladesh
+    }
+\end{center}
+
+\vspace{-6mm}
+
+\begin{center}
+    \small{
+    \socialicon{\faLinkedin} \href{https://www.linkedin.com/in/anan17}{linkedin.com/in/anan17} \,|\,
+    \socialicon{\faGithub} \href{https://github.com/PanzerFaustAnan?tab=repositories}{github.com/PanzerFaustAnan}
+    }
+\end{center}
+
+\vspace{2mm}
+
+
+% -------------------------------------------------------------
+
+\section{\textbf{Professional Summary}}
+\vspace{1mm}
+\small{
+
+% Computer Science graduate with hands-on machine learning experience in PyTorch, TensorFlow and scikit-learn: medical image analysis research, a first-author dataset paper in \emph{Data in Brief}, and a clinical ML model taken from notebook to a containerized FastAPI service with Docker and GitHub Actions CI. Comfortable with MLOps and DevOps fundamentals, cross-functional teamwork, and communicating in English with international collaborators. Seeking a Machine Learning Engineer role.
+
+Computer Science graduate with hands-on machine learning experience in PyTorch, TensorFlow and scikit-learn, a first-author dataset paper in \emph{Data in Brief}, and a clinical ML model taken from notebook to a live, containerized FastAPI service with Docker, pytest and GitHub Actions CI. Experienced in cleaning and analyzing real-world data and in cross-functional teamwork. Seeking an AI/ML roles to learn model deployment, versioning and monitoring on real projects.
+}
+\vspace{-1mm}
+
+
+% -------------------------------------------------------------
+
+\section{\textbf{Technical Skills}}
+\vspace{2mm}
+
+\begin{itemize}[leftmargin=0mm, label={}, itemsep=1.5mm]
+\item \textbf{Languages:} Python | SQL | Bash %| C/C++ | Java
+\item \textbf{ML / Deep Learning:} PyTorch | TensorFlow | Keras | scikit-learn | HuggingFace Transformers
+% \item \textbf{Multimodal Models:} Vision--Language Models (SigLIP) | Representation learning (VAE latent spaces)
+\item \textbf{LLMs \& Retrieval:} Large Language Models | Retrieval-Augmented Generation (RAG) | Vector embeddings \& vector databases
+\item \textbf{Model Evaluation:} Nested cross-validation | Calibration | Explainability | Dice, HD95, ASSD
+\item \textbf{MLOps \& DevOps:} Docker | GitHub Actions (CI) | pytest | FastAPI | REST APIs | Pydantic | Git
+\item \textbf{Data \& ETL:} NumPy | Pandas | SciPy | Matplotlib | Power BI 
+%| data cleaning and transformation (SQL, Python)
+\item \textbf{Databases \& Cloud:} PostgreSQL | SQL Server (MSSQL) | Render
+\item \textbf{Computer Vision \& Medical Imaging:} VoxelMorph | SynthSeg | FastSurfer | Generative models (VAEs)
+% \item \textbf{Mathematics \& Statistics:} Linear algebra | Calculus | Probability \& statistics
+\item \textbf{Environments \& AI Tools:} Google Colab | Kaggle | VS Code %| Claude (AI-assisted development)
+\end{itemize}
+\vspace{-4mm}
+
+
+% -------------------------------------------------------------
+
+\section{\textbf{Projects}}
+\vspace{2mm}
+\resumeSubHeadingListStart
+
+% \resumeSubheading
+%     {Supplier Quotation Checker (LangGraph)}{}
+%     {LLM document-processing workflow}{Nov 2026}
+% \resumeItemListStart
+%     \item Built a seven-step LangGraph pipeline: an LLM reads each supplier quotation PDF into a fixed form and must quote the source text for every value; plain Python verifies the evidence, applies company rules and decides Approve, Reject or Needs a person.
+%     \item Added a human-approval pause (LangGraph \texttt{interrupt}); unreadable PDFs, timeouts and bad model output after one retry escalate to a person instead of guessing.
+%     \item Evaluated on 10 sample packs: 10/10 correct decisions, 279/290 fields (96\%) read correctly, about 14.5 s per document; 34 pytest tests run without an API key.
+%     \item Live demo: \href{https://supplier-document-checker.streamlit.app/}{supplier-document-checker.streamlit.app}
+%     \item Code: \href{https://github.com/PanzerFaustAnan/quote-checker-langgraph}{github.com/PanzerFaustAnan/quote-checker-langgraph}
+% \resumeItemListEnd
+
+\resumeSubheading
+    {Diabetic CKD Risk Explorer}{}
+    {Extension of B.Sc. thesis}{Oct 2026}
+\resumeItemListStart
+    \item Extended my B.Sc. thesis on CKD progression in diabetic patients (20 questionnaire features, 400-patient BIRDEM cohort) into a deployed application: re-evaluated the data and took the resulting scikit-learn model from notebook to a containerized FastAPI service with \texttt{/predict}, \texttt{/sensitivity}, and \texttt{/health} endpoints and Pydantic validation.
+    \item Replaced optimistic single-split results with nested, repeated, patient-level cross-validation: AUC $\approx$ 0.75 (95\% CI 0.71--0.80), calibration slope 1.07. Chose regularized logistic regression via the one-standard-error rule.
+    % \item Implemented per-prediction explanations (closed-form linear SHAP, tested for exact additivity) and a what-if sensitivity explorer.
+    \item Shipped with a Docker image, 22 pytest tests run by GitHub Actions CI, pinned dependencies with a version-match check in \texttt{/health}, and deployment on Render.
+    \vspace{2mm}
+    \item Live demo: \href{https://diabetic-ckd-risk-app.onrender.com/}{diabetic-ckd-risk-app.onrender.com}
+    \item Code: \href{https://github.com/PanzerFaustAnan/diabetic-ckd-risk-app}{github.com/PanzerFaustAnan/diabetic-ckd-risk-app}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-3mm}
+
+% \section{\textbf{Projects}}
+% \vspace{2mm}
+% \resumeSubHeadingListStart
+
+% \resumeProject
+%   {\href{https://github.com/PanzerFaustAnan/diabetic-ckd-risk-app}{Diabetic CKD Risk Explorer \faGithub}}
+%   {End-to-end ML service: model, FastAPI, Docker, CI, cloud deployment}
+%   {\href{https://diabetic-ckd-risk-app.onrender.com/}{Live demo}}
+%   {Oct 2026}
+%   \resumeItemListStart
+%     \item Took a scikit-learn risk model for chronic kidney disease in diabetic patients (20 questionnaire features, 400-patient hospital cohort) from notebook to a containerized FastAPI service with \texttt{/predict}, \texttt{/sensitivity}, and \texttt{/health} endpoints and Pydantic request validation.
+%     \item Replaced optimistic single-split results (AUC 0.91--0.95, not reproducible) with nested, repeated, patient-level cross-validation: AUC $\approx$ 0.75 (95\% CI 0.71--0.80), calibration slope 1.07; chose regularized logistic regression via the one-standard-error rule.
+%     \item Implemented per-prediction explanations (closed-form linear SHAP, tested for exact additivity) and a what-if sensitivity explorer.
+%     \item Shipped with a Docker image, 22 pytest tests run by GitHub Actions CI, pinned dependencies with a version-match check in \texttt{/health}, and deployment on Render.
+%   \resumeItemListEnd
+
+% \resumeSubHeadingListEnd
+\vspace{-2mm}
+
+
+% -------------------------------------------------------------
+
+\section{\textbf{Research Experience}}
+\vspace{2mm}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+    {Research Assistant --- Medical Imaging \& Generative Models}{Dhaka, Bangladesh}
+    {Supervisor: Tonmoy Hossain Dihan, PhD}{Feb 2025 -- Present}
+\resumeItemListStart
+    \item Implemented a Conditional VAE in PyTorch with a $\beta$-weighted KL term to mitigate posterior collapse and improve latent-space utilization.
+    \item Prototyped deformable image registration combining a MedSigLIP (SigLIP-based) encoder with VoxelMorph-style networks, including pairwise alignment, custom registration losses, and displacement-field analysis (early-stage research code on GitHub).
+    \item Dissected the SynthSeg synthetic-image generation pipeline in NumPy/SciPy and benchmarked SynthSeg v1/v2 against FastSurfer on 20 Mindboggle-101 subjects (Dice, HD95, ASSD).
+    \item Code: \href{https://github.com/PanzerFaustAnan/vision-works}{github.com/PanzerFaustAnan/vision-works}
+\resumeItemListEnd
+
+
+\vspace{2mm}
+\resumeSubheading
+    {B.Sc. Thesis --- Prognosticating CKD Progression in Diabetic Patients}{Dhaka, Bangladesh}
+    {Principal Investigator: Asst. Prof. Taslim Taher}{Mar 2024 -- Jan 2025}
+\resumeItemListStart
+    \item Led a collaborative research project with {BIRDEM General Hospital} to model diabetic patients' progression to chronic kidney disease (CKD) under nephrologist supervision.
+    \item Designed and curated a non-invasive, demography-based dataset; performed statistical analysis and machine learning modeling to predict CKD progression.
+    \item Built and compared 8 classifiers to predict CKD progression from 20 non-invasive questionnaire features. The best single-split result (Random Forest, AUC 0.91, 80 test patients) proved optimistic under later nested patient-level cross-validation (AUC $\approx$ 0.75; see Projects).
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-4mm}
+
+
+% -------------------------------------------------------------
+
+\section{\textbf{Publications}}
+\vspace{1pt}
+
+\textbf{Peer-Reviewed}
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt, label={[\arabic*]}]
+
+\item First author, \textbf{Data in Brief} (Elsevier), 2025 -- dataset paper \textbf{``A Dataset of Demographic and Lifestyle Risk Factors for Assessing Chronic Kidney Disease Development in Diabetic Patients.''}. DOI: \href{https://doi.org/10.1016/j.dib.2025.112414}{10.1016/j.dib.2025.112414}.
+
+\end{enumerate}
+
+\vspace{-2mm}
+% -------------------------------------------------------------
+
+\section{\textbf{Professional Experience}}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+    {{Anwar Group of Industries}}{Dhaka, Bangladesh}
+    {Junior Data Analyst}{Aug 2025 -- Oct 2026}
+\resumeItemListStart
+    % \item Built Power BI dashboards tracking KPIs from the field-force app (orders, onboarding, disbursement) for multiple departments, supporting stakeholder reviews and operational decisions.
+    % \item Validated, cleaned and transformed field-force data (ETL-style) using SQL, Python and Excel so that reports and operational decisions draw on consistent inputs.
+    % \item Documented data definitions and reporting processes, presented findings to senior stakeholders while working with cross-functional teams on the group's ERP and field-force products.
+
+    \item Built Power BI dashboards tracking KPIs (orders, onboarding, disbursement) from the field-force app for multiple departments, and presented findings to senior stakeholders to support operational decisions.
+    \item Validated, cleaned and transformed field-force data (ETL-style) with SQL, Python and Excel to keep reports consistent; documented data definitions and reporting processes while working with cross-functional teams on the group's ERP and field-force products.
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-4mm}
+
+
+% -------------------------------------------------------------
+
+\section{\textbf{Certifications}}
+\vspace{2mm}
+\resumeSubHeadingListStart
+
+\resumeProject
+  {\href{https://coursera.org/verify/I1QJUPZXJCRM}{Generative AI with Large Language Models}}
+  {DeepLearning.AI \& AWS (Coursera)}
+  {}
+  {Nov 2026}
+  \resumeItemListStart
+    \item Covered: transformer architecture, LLM project lifecycle, prompt engineering, fine-tuning (instruction tuning, PEFT/LoRA), RLHF, model evaluation, and LLM-powered applications
+  \resumeItemListEnd
+
+\resumeProject
+  {\href{https://www.freecodecamp.org/certification/ahmedanan/relational-databases-v9}{Relational Databases Developer Certification}}
+  {freeCodeCamp}
+  {}
+  {Oct 2026}
+  \resumeItemListStart
+    \item Covered: PostgreSQL \& database design/development, Bash scripting, Git/GitHub, CI/CD fundamentals
+  \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-4mm}
+
+
+% -------------------------------------------------------------
+\section{\textbf{Education}}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Ahsanullah University of Science and Technology}{Tejgaon, Dhaka}
+{B.Sc in Computer Science and Engineering}{Dec 2020 -- Jan 2025}
+\resumeItemListStart
+\item GPA: 3.66/4.00
+\item Relevant Coursework: Machine Learning, Deep Learning \& Fuzzy Logic, Data Analytics, Medical Image Processing, Algorithms \& Data Structures, Database Management Systems, Linear Algebra
+\resumeItemListEnd
+
+\resumeSubheading
+{Notre Dame College}{Dhaka}
+{Higher Secondary School Certificate}{2018}
+\resumeItemListStart
+\item GPA: 5.00/5.00
+\resumeItemListEnd
+
+\resumeSubheading
+{BAF Shaheen College Kurmitola}{Dhaka}
+{Secondary School Certificate}{2016}
+\resumeItemListStart
+\item GPA: 5.00/5.00
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-4mm}
+
+
+
+
+% -------------------------------------------------------------
+% \section{\textbf{Selected Projects}}
+% \vspace{2mm}
+
+% \resumeSubHeadingListStart
+
+%     \resumeProject
+%       {\href{https://github.com/PanzerFaustAnan/Undergard_Projects/tree/KenaKata-E-Commerce-Website}{KenaKata: E-Commerce Website \faGithub}}
+%       {Full-stack platform for account management, product catalog, and real-time stock tracking}
+%       {}
+%       {}
+%       \resumeItemListStart
+%         \item Tools: ASP.NET, MSSQL
+%       \resumeItemListEnd
+
+%     \resumeProject
+%       {\href{https://github.com/PanzerFaustAnan/Undergard_Projects/tree/MelodyBox-Music-Player-App}{MelodyBox: Music Player App \faGithub}}
+%       {Android application for an organized, searchable music library}
+%       {}
+%       {}
+%       \resumeItemListStart
+%         \item Tools: Android Studio, Kotlin
+%       \resumeItemListEnd
+
+%     \resumeProject
+%       {\href{https://github.com/PanzerFaustAnan/Undergard_Projects/tree/GEMS-Garments-Employee-Management-System}{GEMS: Garments Employee Management System \faGithub}}
+%       {Serves the admins of a garments company by allowing them to manage data effectively}
+%       {}
+%       {}
+%       \resumeItemListStart
+%         \item Tools: Java, Java Swing, MSSQL server
+%       \resumeItemListEnd
+      
+%     \resumeProject
+%       {\href{https://github.com/PanzerFaustAnan/Undergard_Projects/tree/Real-Estate-Website}{Real-State Website \faGithub}}
+%       {A website includes features for buying and selling property including bidding and investing}
+%       {}
+%       {}
+%       \resumeItemListStart
+%         \item Tools: JavaScript, HTML, CSS, PHP, PHPMyAdmin
+%       \resumeItemListEnd
+
+% \resumeSubHeadingListEnd
+
+
+% \vspace{-2mm}
+
+
+
+
+% -------------------------------------------------------------
+\section{\textbf{Awards and Scholarships}}
+\vspace{2mm}
+\resumeSubHeadingListStart
+
+\resumePOR
+{}
+{AUST CSE Department Merit-based waivers \\ \textit{Ranked in top 7\% in 1st, 6th, and 8th semesters}}
+{2021--2024}
+
+\vspace{1.5mm}
+
+\resumePOR
+{}
+{Government Merit Scholarship, Ministry of Education, Bangladesh}
+{2016, 2018}
+
+\resumeSubHeadingListEnd
+\vspace{-4mm}
+
+% % -------------------------------------------------------------
+% \section{\textbf{Leadership \& Activities}}
+% \vspace{2mm}
+% \begin{itemize}[leftmargin=12pt, itemsep=1mm]
+%     \item Member, Programming Club, AUST. Organized and participated in inter-university programming contests \hfill 2023--2024
+%     \item General Secretary, Notre Dame College Science Club \hfill 2018
+%     \item Honorable Mention, Notre Dame College. Recognized for excellence in co-curricular activities \hfill 2018
+% \end{itemize}
+% \vspace{-3mm}
+
+
+% -------------------------------------------------------------
+\section{\textbf{Languages}}
+\textbf{English} (Proficient; IELTS 7.5) \,|\, \textbf{Bengali} (Native)
+
+
+
+% -------------------------------------------------------------
+% \section{\textbf{References}}
+% \vspace{2mm}
+
+% \noindent
+% References are available upon request.
+
+% \begin{minipage}{0.48\linewidth}
+%     \textbf{Asim Ibne Ilyus} \\
+%     Lead Product Manager \\
+%     Anwar Technologies \\
+%     Baitul Hossain Building (8th Floor)\\
+%     27 Dilkusha Commercial Area \\
+%     \texttt{asim.ilyus@anwargroup.com} \\
+%     +8801846371601
+% \end{minipage}
+% \hfill
+% \begin{minipage}{0.48\linewidth}
+%     \textbf{Tonmoy Hossain, PhD (Candidate)} \\
+%     Graduate Research Assistant \\
+%     University of Virginia \\
+%     Charlottesville, United States \\
+%     \texttt{tonmoyhossaindihan@gmail.com}
+% \end{minipage}
+
+\end{document}
