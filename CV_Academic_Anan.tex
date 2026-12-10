@@ -1,0 +1,247 @@
+%
+% Ahmed Anan — Academic CV (PhD Applications, US)
+%
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+
+\definecolor{linkblue}{RGB}{0,0,139}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{colorlinks=true, linkcolor=linkblue, urlcolor=linkblue}
+\urlstyle{same}
+
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{\normalfont\Large\scshape}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\newcommand{\cvsub}[4]{%
+  \textbf{#1}\par
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textit{#3} & \textit{#4} \\
+  \end{tabular*}\par
+  #2\par
+  \vspace{2pt}
+}
+
+\newcommand{\pubitem}[2]{\item #1 \textit{#2}}
+
+\begin{document}
+
+% -------------------------------------------------------------
+% Header
+% -------------------------------------------------------------
+\begin{center}
+{\huge \textbf{Ahmed Anan}}\\[4pt]
+Dhaka, Bangladesh \,\textbullet\, \href{mailto:ahmedanan.work@gmail.com}{ahmedanan.work@gmail.com} \,\textbullet\, +8801614370880\\
+LinkedIn: \href{https://www.linkedin.com/in/anan17}{linkedin.com/in/anan17} \,\textbullet\,
+GitHub: \href{https://github.com/PanzerFaustAnan}{github.com/PanzerFaustAnan} \,\textbullet\,
+Portfolio: \href{https://ahmed-anan-portfolio.vercel.app/}{ahmed-anan-site}
+\end{center}
+
+% \vspace{-2mm}
+
+% -------------------------------------------------------------
+\section*{Research Interests}
+% Machine Learning and Computer Vision applied to medical imaging and neuroimaging, with a focus on image registration and segmentation, generative modeling, vision language models, and longitudinal clinical prediction from structured and imaging data.
+
+Medical image analysis and neuroimaging; brain MRI segmentation and deformable registration; generative and vision–language models for medicine; robustness and domain generalization across scanners and contrasts.
+
+% Trustworthy clinical machine learning (calibration, validation and uncertainty in screening and risk models); human-centered AI for health, especially how clinicians and patients interpret and rely on model outputs; medical image analysis tools that stay reliable across scanners and contrasts.
+
+\vspace{-2mm}
+% -------------------------------------------------------------
+\section{Education}
+\cvsub{Ahsanullah University of Science and Technology}{}{B.Sc. in Computer Science and Engineering}{Dec 2020 -- Jan 2025}
+CGPA: 3.66/4.00; ranked 17th of 128 graduates (Fall 2020 cohort)\\
+Relevant Coursework: Machine Learning, Fuzzy Logic \& Deep Learning, Medical Image Processing, Data Analytics, Algorithms \& Data Structures, Database Management Systems, Linear Algebra, Computer Graphics
+\vspace{2mm}
+
+\cvsub{Notre Dame College}{}{Higher Secondary School Certificate}{2018}
+GPA: 5.00/5.00
+\vspace{2mm}
+
+\cvsub{BAF Shaheen College Kurmitola}{}{Secondary School Certificate}{2016}
+GPA: 5.00/5.00
+
+% -------------------------------------------------------------
+\section{Publications}
+
+\textbf{Peer-Reviewed}
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt, label={[\arabic*]}]
+% \item \textbf{Ahmed Anan}, Umma Tansina Arshi, Shahed Karim, Md. Kamrul Hasan, Mohammad Marufur Rahman, Taslim Taher, Rafi Nazrul Islam. ``A Dataset of Demographic and Lifestyle Risk Factors for Assessing Chronic Kidney Disease Development in Diabetic Patients.'' \textit{Data in Brief} (Elsevier), 2025. DOI: \href{https://doi.org/10.1016/j.dib.2025.112414}{10.1016/j.dib.2025.112414}.
+
+\item First author, \textbf{Data in Brief} (Elsevier), 2025 -- dataset paper \textbf{``A Dataset of Demographic and Lifestyle Risk Factors for Assessing Chronic Kidney Disease Development in Diabetic Patients.''}. DOI: \href{https://doi.org/10.1016/j.dib.2025.112414}{10.1016/j.dib.2025.112414}.
+
+
+% \textbf{Under Review}
+% \begin{enumerate}[leftmargin=1.5em, itemsep=4pt, label={[\arabic*]}]
+% \item \textbf{Ahmed Anan}, Umma Tansina Arshi, Taslim Taher, Rafi Nazrul Islam. ``Temporal Risk Trajectory Analysis for Non-Invasive Prediction of Chronic Kidney Disease in Diabetic Patients: A Longitudinal Cohort Study from Bangladesh.'' Under review, \textit{BMC Medical Informatics and Decision Making} (Springer Nature).
+
+\end{enumerate}
+
+% -------------------------------------------------------------
+\section{Research Experience}
+
+% \cvsub{Research Assistant}{Dhaka, Bangladesh (Remote collaboration)}{Supervisor: Tonmoy Hossain Dihan, PhD (Postdoctoral Research Fellow, Harvard Medical School)}{Feb 2025 -- Present}
+\cvsub{Research Assistant, Medical Imaging \& Generative Models}{Postdoctoral Research Fellow, Harvard Medical School (remote collaboration from Dhaka, Bangladesh)}{Supervisor: Tonmoy Hossain Dihan, PhD}{Feb 2025 -- Present}
+Ongoing work spans several concrete sub-projects within this position:
+
+\vspace{2mm}
+\textbf{Generative Modeling \& Vision--Language Models}
+\vspace{-2mm}
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+% \item Fine-tuning Variational Autoencoders (VAEs) for medical image representation learning, focusing on structured latent representations and spatial transformation modeling.
+% \item Researching multimodal medical imaging using vision--language models (MedSigLIP) and generative architectures for cross-modality alignment and zero-shot inference.
+% \item Designing experimental pipelines for medical image registration using the VoxelMorph family of deformable registration methods, including source--target pairing, spatial transformation, and deformation-field analysis.
+\item Developing experimental pipelines combining SigLIP-based vision encoders with VoxelMorph-style deformable registration, including custom registration losses and displacement-field analysis on paired-image data as a testbed for volumetric MRI.
+
+
+\end{itemize}
+
+% \vspace{2mm}
+\textbf{SynthSeg Pipeline Dissection \& Quantitative Evaluation}
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+\item Dissected each stage of the SynthSeg (Billot et al.) synthetic image generation pipeline from first principles using NumPy/SciPy, rather than treating the released code as a black box.
+% \item Identified discrepancies between the published paper's Supplementary Table S1 and the actual shipped code defaults (e.g., \texttt{gamma\_std}, GMM priors, intensity clipping values).
+\item Derived and verified the mathematical basis of the reparameterization trick and diffeomorphic elastic deformation via scaling-and-squaring integration used in the pipeline.
+% \item Prototyped novel extensions to the generative pipeline, including spatially-correlated noise and adversarial augmentation strategies.
+\item Designed and ran a full quantitative evaluation comparing SynthSeg (v1.0) against FastSurfer on the Mindboggle-101 dataset (NKI-TRT-20 cohort, 20 subjects with manual DKT+aseg ground truth).
+% , computing per-structure and aggregate Dice coefficient, 95th-percentile Hausdorff Distance (HD95), and Average Symmetric Surface Distance (ASSD), with supporting visualizations (per-structure boxplots, size-vs-Dice analysis, qualitative slice overlays).
+\end{itemize}
+
+\vspace{1mm}
+\textbf{Cross-Modality Generalization Evaluation}
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+\item Extending the SynthSeg-vs-FastSurfer comparison beyond T1-weighted MRI to T2 (and eventually FLAIR) using the HCP S1200 release, to evaluate whether learning-based segmentation models generalize across acquisition modalities.
+% \item Identified and worked around a methodological pitfall affecting most candidate evaluation datasets: ground truth in these datasets is typically itself generated by running FreeSurfer on the T1 scan, making evaluation against a T1-derived model circular; selected datasets with independent, non-FreeSurfer-derived ground truth to avoid this confound.
+\end{itemize}
+
+% \vspace{2mm}
+% \textbf{ADNI Neuroimaging Data Structure Analysis}
+% \begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+% \item Studying the relational structure of the Alzheimer's Disease Neuroimaging Initiative (ADNI) dataset, including FreeSurfer-derived morphometry tables (UCSFFSX/UCSFFSL), and constructing joins between morphometric features and longitudinal diagnostic labels.
+% \end{itemize}
+
+\vspace{1mm}
+\textbf{FreeSurfer \texttt{recon-all} Pipeline \& Infrastructure}
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+\item Built a containerized (Docker) local pipeline to run FreeSurfer's \texttt{recon-all} end-to-end on structural MRI, as groundwork for generating ground-truth segmentations for future evaluation work at scale.
+\end{itemize}
+
+% \vspace{2mm}
+% \textbf{nnU-Net Training on TotalSegmentator}
+% \begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+% \item Trained nnU-Net v2 on TotalSegmentator MRI subjects following the official training pipeline, applying priority-order label merging to resolve per-structure binary mask overlaps and using a no-mirroring trainer variant to prevent left/right anatomical confusion.
+% \end{itemize}
+
+\vspace{1mm}
+Code: \href{https://github.com/PanzerFaustAnan/vision-works}{github.com/PanzerFaustAnan/vision-works}
+\vspace{3mm}
+
+\cvsub{B.Sc. Thesis: Prognosticating Chronic Kidney Disease Progression in Diabetic Patients}{Dhaka, Bangladesh}{Principal Investigator: Asst. Prof. Taslim Taher}{Mar 2024 -- Jan 2025}
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+\item Led a collaborative research project with BIRDEM General Hospital, under nephrologist supervision (Dr. Rafi Nazrul Islam), to model diabetic patients' progression to chronic kidney disease (CKD).
+\item Designed and curated a non-invasive, demography-based longitudinal dataset of 400 patients; performed statistical analysis and machine learning modeling to predict CKD progression.
+\item Demonstrated that demographic predictors alone can effectively forecast CKD progression, supporting a scalable, low-cost screening approach for resource-limited healthcare systems; this dataset and finding underlie both publications listed above.
+\end{itemize}
+
+% -------------------------------------------------------------
+\section{Projects}
+\cvsub{Diabetic CKD Risk Explorer: Deployed Research Prototype}{}{Extension of B.Sc. thesis}{2026}
+\vspace{-3mm}
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+\item Extended the B.Sc. thesis dataset (20 non-invasive questionnaire features, 400-patient BIRDEM cohort) into a risk-ranking web prototype for chronic kidney disease in diabetic patients, reporting a risk tier, the percentile among study patients, and per-prediction explanations via closed-form linear SHAP.
+\item Evaluated with nested, repeated, patient-level cross-validation (AUC $\approx$ 0.75, 95\% CI 0.71--0.80; calibration slope 1.07) and showed that earlier single-split estimates (0.91--0.95) did not reproduce. Stated limitations explicitly (case-enriched sample, single center, associational findings).
+\item Released as a containerized FastAPI service with 22 automated tests and continuous integration for reproducibility.
+\end{itemize}
+
+\vspace{-2mm}
+Live demo: \href{https://diabetic-ckd-risk-app.onrender.com/}{diabetic-ckd-risk-app.onrender.com}\\
+Code: \href{https://github.com/PanzerFaustAnan/diabetic-ckd-risk-app}{github.com/PanzerFaustAnan/diabetic-ckd-risk-app}
+
+% -------------------------------------------------------------
+\section{Academic Service}
+Co-reviewed a manuscript on lightweight CNN-based diabetic retinopathy classification for \textit{SN Computer Science} (Springer Nature).
+
+% -------------------------------------------------------------
+\section{Technical Skills}
+
+% \textbf{Programming:} Python, C/C++, Java, SQL\\[2pt]
+% \textbf{ML / Deep Learning:} PyTorch, TensorFlow, Keras, scikit-learn, HuggingFace Transformers\\[2pt]
+% \textbf{Neuroimaging \& Medical Imaging:} FreeSurfer, MONAI, SynthSeg, VoxelMorph\\[2pt]
+% \textbf{Data Analysis:} NumPy, Pandas, Matplotlib\\[2pt]
+% \textbf{Research Tools:} Git, Bash, Docker, Google Colab, Kaggle, Overleaf\\[2pt]
+% \textbf{Databases:} PostgreSQL, SQL Server (MSSQL)
+
+\textbf{Programming:} Python, C/C++, Java, SQL\\[2pt]
+\textbf{ML / Deep Learning:} PyTorch, TensorFlow, Keras, scikit-learn, HuggingFace Transformers\\[2pt]
+\textbf{Neuroimaging \& Medical Imaging:} FreeSurfer, FastSurfer, SynthSeg, MONAI, VoxelMorph\\[2pt]
+\textbf{Evaluation \& Statistics:} Dice, HD95, ASSD, nested cross-validation, calibration, SHAP explainability\\[2pt]
+\textbf{Data Analysis:} NumPy, SciPy, Pandas, Matplotlib\\[2pt]
+\textbf{Research Tools:} Git, Bash, Docker, Google Colab, Kaggle, Overleaf\\[2pt]
+\textbf{Databases:} PostgreSQL, SQL Server (MSSQL)
+
+% % -------------------------------------------------------------
+% \section{Certifications}
+% \cvsub{\href{https://www.freecodecamp.org/certification/ahmedanan/relational-databases-v9}{Relational Databases Developer Certification}}{}{freeCodeCamp}{Oct 2026}
+% Covered PostgreSQL, database design and development, Bash scripting, Git/GitHub, and CI/CD fundamentals.
+
+% -------------------------------------------------------------
+\section{Professional Experience}
+\cvsub{Anwar Group of Industries}{Dhaka, Bangladesh}{Junior Data Analyst}{Aug 2025 -- Present}
+\vspace{-2mm}
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+\item Develop data-driven reports, dashboards, and visualizations using Power BI to monitor key performance indicators and communicate findings to stakeholders.
+\item Perform data validation, quality checks, transformation, and aggregation to ensure reliable data for downstream analysis and decision-making.
+\end{itemize}
+
+% -------------------------------------------------------------
+\section{Standardized Tests}
+IELTS: 7.5 Overall (Listening 8.5, Reading 7.5, Speaking 7.0, Writing 6.5)
+
+% -------------------------------------------------------------
+\section{Awards and Scholarships}
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+\item AUST CSE Department Merit-based Waiver --- ranked in top 7\% in 1st, 6th, and 8th semesters (2021--2024)
+\item Government Merit Scholarship, Ministry of Education, Bangladesh (2016, 2018)
+\end{itemize}
+
+% -------------------------------------------------------------
+\section{Leadership \& Activities}
+\begin{itemize}[leftmargin=1.3em, itemsep=2pt]
+\item Member, Programming Club, AUST --- organized and participated in inter-university programming contests (2023--2024)
+\item General Secretary, Notre Dame College Science Club (2018)
+\end{itemize}
+
+% -------------------------------------------------------------
+% \section{References}
+% \vspace{2mm}
+
+% \noindent
+% \begin{minipage}{0.48\linewidth}
+%     \textbf{Tonmoy Hossain Dihan, PhD} \\{}
+%     Postdoctoral Research Fellow \\{}
+%     Harvard Medical School \\{}
+%     Boston, USA \\{}
+%     \texttt{tonmoyhossaindihan@gmail.com} \\{}
+% \end{minipage}
+% \hfill
+% \begin{minipage}{0.48\linewidth}
+%     \textbf{Asim Ibne Ilyus} \\{}
+%     Lead Product Manager \\{}
+%     Anwar Technologies \\{}
+%     Dhaka, Bangladesh \\{}
+%     \texttt{asim.ilyus@anwargroup.com } \\{}
+% \end{minipage}
+
+\end{document}
