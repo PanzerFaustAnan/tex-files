@@ -4,7 +4,7 @@
 
 \documentclass[a4paper,11pt]{article}
 
-% Package imports (trimmed to only what's actually used)
+% Package imports 
 \usepackage{latexsym}
 \usepackage{xcolor}
 \usepackage{float}
@@ -48,7 +48,7 @@
 \urlstyle{same}
 
 % Text alignment
-\raggedright
+\justifying
 \setlength{\tabcolsep}{0in}
 
 % Section formatting
@@ -184,7 +184,11 @@
 
 % Computer Science graduate with hands-on machine learning experience in PyTorch, TensorFlow and scikit-learn: medical image analysis research, a first-author dataset paper in \emph{Data in Brief}, and a clinical ML model taken from notebook to a containerized FastAPI service with Docker and GitHub Actions CI. Comfortable with MLOps and DevOps fundamentals, cross-functional teamwork, and communicating in English with international collaborators. Seeking a Machine Learning Engineer role.
 
-Computer Science graduate with hands-on machine learning experience in PyTorch, TensorFlow and scikit-learn, a first-author dataset paper in \emph{Data in Brief}, and a clinical ML model taken from notebook to a live, containerized FastAPI service with Docker, pytest and GitHub Actions CI. Experienced in cleaning and analyzing real-world data and in cross-functional teamwork. Seeking an AI/ML roles to learn model deployment, versioning and monitoring on real projects.
+Computer Science graduate with hands-on machine learning experience in PyTorch, TensorFlow and scikit-learn, focused on measuring how models fail before trusting them. First author of a \emph{Data in Brief} dataset paper and of a CKD classification preprint (submitted to PLOS ONE). Built a YOLO-based PPE detection study exported to ONNX, OpenVINO and TensorRT, an LLM document-checking workflow in LangGraph that verifies extractions against source text, and a clinical ML model served as a containerized FastAPI service with Docker, pytest and GitHub Actions CI. Seeking applied AI/ML roles where evaluation, reliability and production impact matter.
+
+%%% ===== OLD (summary) - uncomment this block (and delete the NEW one) to restore =====
+% Computer Science graduate with hands-on machine learning experience in PyTorch, TensorFlow and scikit-learn, a first-author dataset paper in \emph{Data in Brief}, and a clinical ML model taken from notebook to a live, containerized FastAPI service with Docker, pytest and GitHub Actions CI. Experienced in cleaning and analyzing real-world data and in cross-functional teamwork. Seeking an AI/ML roles to learn model deployment, versioning and monitoring on real projects.
+%%% ===== END (summary) =====
 }
 \vspace{-1mm}
 
@@ -195,18 +199,15 @@ Computer Science graduate with hands-on machine learning experience in PyTorch, 
 \vspace{2mm}
 
 \begin{itemize}[leftmargin=0mm, label={}, itemsep=1.5mm]
-\item \textbf{Languages:} Python | SQL | Bash %| C/C++ | Java
+\item \textbf{Languages:} Python | SQL | Bash 
 \item \textbf{ML / Deep Learning:} PyTorch | TensorFlow | Keras | scikit-learn | HuggingFace Transformers
-% \item \textbf{Multimodal Models:} Vision--Language Models (SigLIP) | Representation learning (VAE latent spaces)
-\item \textbf{LLMs \& Retrieval:} Large Language Models | Retrieval-Augmented Generation (RAG) | Vector embeddings \& vector databases
-\item \textbf{Model Evaluation:} Nested cross-validation | Calibration | Explainability | Dice, HD95, ASSD
-\item \textbf{MLOps \& DevOps:} Docker | GitHub Actions (CI) | pytest | FastAPI | REST APIs | Pydantic | Git
+\item \textbf{LLMs \& Retrieval:} LangGraph | Structured LLM extraction | Large Language Models | Retrieval-Augmented Generation (RAG) | Vector embeddings \& vector databases
+\item \textbf{Model Evaluation:} Nested cross-validation | Paired bootstrap CIs | Calibration | Explainability | Dice, HD95, ASSD
+\item \textbf{MLOps \& DevOps:} Docker | GitHub Actions (CI) | pytest | FastAPI | Pydantic | Git
 \item \textbf{Data \& ETL:} NumPy | Pandas | SciPy | Matplotlib | Power BI 
-%| data cleaning and transformation (SQL, Python)
 \item \textbf{Databases \& Cloud:} PostgreSQL | SQL Server (MSSQL) | Render
-\item \textbf{Computer Vision \& Medical Imaging:} VoxelMorph | SynthSeg | FastSurfer | Generative models (VAEs)
-% \item \textbf{Mathematics \& Statistics:} Linear algebra | Calculus | Probability \& statistics
-\item \textbf{Environments \& AI Tools:} Google Colab | Kaggle | VS Code %| Claude (AI-assisted development)
+\item \textbf{Computer Vision \& Medical Imaging:} Ultralytics YOLO | OpenCV | ByteTrack | ONNX, OpenVINO, TensorRT | VoxelMorph | SynthSeg | FastSurfer | Generative models (VAEs)
+\item \textbf{Environments:} Google Colab | Kaggle | VS Code 
 \end{itemize}
 \vspace{-4mm}
 
@@ -217,28 +218,40 @@ Computer Science graduate with hands-on machine learning experience in PyTorch, 
 \vspace{2mm}
 \resumeSubHeadingListStart
 
-% \resumeSubheading
-%     {Supplier Quotation Checker (LangGraph)}{}
-%     {LLM document-processing workflow}{Nov 2026}
-% \resumeItemListStart
-%     \item Built a seven-step LangGraph pipeline: an LLM reads each supplier quotation PDF into a fixed form and must quote the source text for every value; plain Python verifies the evidence, applies company rules and decides Approve, Reject or Needs a person.
-%     \item Added a human-approval pause (LangGraph \texttt{interrupt}); unreadable PDFs, timeouts and bad model output after one retry escalate to a person instead of guessing.
-%     \item Evaluated on 10 sample packs: 10/10 correct decisions, 279/290 fields (96\%) read correctly, about 14.5 s per document; 34 pytest tests run without an API key.
-%     \item Live demo: \href{https://supplier-document-checker.streamlit.app/}{supplier-document-checker.streamlit.app}
-%     \item Code: \href{https://github.com/PanzerFaustAnan/quote-checker-langgraph}{github.com/PanzerFaustAnan/quote-checker-langgraph}
-% \resumeItemListEnd
+\resumeSubheading
+    {PPE Absence Detection (YOLO)}{}
+    {Computer vision study: how should a camera decide a worker has no helmet?}{Nov 2026}
+\resumeItemListStart
+    \item Compared two ways to flag a missing helmet (a trained \texttt{no\_helmet} class vs. alarming when no helmet is found on the worker) with YOLO26n, scene-grouped splits, 3 seeds and paired-bootstrap CIs: equal violation F1 (0.83 vs 0.81) but different failures, e.g. false-alarm rate 0.67 vs 0.23 on workers with no visible head (SH17).
+    \item Stress-tested blur, distance and compression; exported to ONNX, OpenVINO and TensorRT (FP16 on a T4: 5.0 ms/frame, 11.4$\times$ CPU PyTorch, same violation F1); built a ByteTrack video pipeline with a persistence filter.
+    \item Code: \href{https://github.com/PanzerFaustAnan/ppe-absence-detection}{github.com/PanzerFaustAnan/ppe-absence-detection}
+\resumeItemListEnd
+
+
+\resumeSubheading
+    {Supplier Quotation Checker (LangGraph)}{}
+    {LLM document-processing workflow}{Nov 2026}
+\resumeItemListStart
+    \item Built a seven-step LangGraph pipeline: an LLM reads each supplier quotation PDF into a fixed form and must quote the source text for every value; plain Python verifies the evidence, applies company rules and decides Approve, Reject or Needs a person, with a human-approval pause (\texttt{interrupt}) and escalation of errors instead of guessing.
+    \item Evaluated on 10 sample packs: 10/10 correct decisions, 279/290 fields (96\%) read correctly, about 14.5 s per document; 34 pytest tests run without an API key.
+    \item Live demo: \href{https://supplier-document-checker.streamlit.app/}{supplier-document-checker.streamlit.app} 
+    \item Code: \href{https://github.com/PanzerFaustAnan/quote-checker-langgraph}{github.com/PanzerFaustAnan/quote-checker-langgraph}
+\resumeItemListEnd
+
 
 \resumeSubheading
     {Diabetic CKD Risk Explorer}{}
     {Extension of B.Sc. thesis}{Oct 2026}
 \resumeItemListStart
-    \item Extended my B.Sc. thesis on CKD progression in diabetic patients (20 questionnaire features, 400-patient BIRDEM cohort) into a deployed application: re-evaluated the data and took the resulting scikit-learn model from notebook to a containerized FastAPI service with \texttt{/predict}, \texttt{/sensitivity}, and \texttt{/health} endpoints and Pydantic validation.
-    \item Replaced optimistic single-split results with nested, repeated, patient-level cross-validation: AUC $\approx$ 0.75 (95\% CI 0.71--0.80), calibration slope 1.07. Chose regularized logistic regression via the one-standard-error rule.
-    % \item Implemented per-prediction explanations (closed-form linear SHAP, tested for exact additivity) and a what-if sensitivity explorer.
-    \item Shipped with a Docker image, 22 pytest tests run by GitHub Actions CI, pinned dependencies with a version-match check in \texttt{/health}, and deployment on Render.
-    \vspace{2mm}
-    \item Live demo: \href{https://diabetic-ckd-risk-app.onrender.com/}{diabetic-ckd-risk-app.onrender.com}
-    \item Code: \href{https://github.com/PanzerFaustAnan/diabetic-ckd-risk-app}{github.com/PanzerFaustAnan/diabetic-ckd-risk-app}
+    \item Took the model from my B.Sc. thesis dataset (20 questionnaire features, 400-patient BIRDEM cohort) from notebook to a containerized FastAPI service (\texttt{/predict}, \texttt{/sensitivity}, \texttt{/health}; Pydantic validation).
+    \item Replaced optimistic single-split results with nested, repeated, patient-level cross-validation (AUC $\approx$ 0.75) and a regularized logistic regression chosen by the one-standard-error rule.
+%%% ===== OLD (ckd-project-bullets) - uncomment this block (and delete the NEW one) to restore =====
+%     \item Extended my B.Sc. thesis on CKD progression in diabetic patients (20 questionnaire features, 400-patient BIRDEM cohort) into a deployed application: re-evaluated the data and took the resulting scikit-learn model from notebook to a containerized FastAPI service with \texttt{/predict}, \texttt{/sensitivity}, and \texttt{/health} endpoints and Pydantic validation.
+%     \item Replaced optimistic single-split results with nested, repeated, patient-level cross-validation: AUC $\approx$ 0.75 (95\% CI 0.71--0.80), calibration slope 1.07. Chose regularized logistic regression via the one-standard-error rule.
+%%% ===== END (ckd-project-bullets) =====
+    \item Shipped with a Docker image, 22 pytest tests on GitHub Actions CI, pinned dependencies with a version-match check in \texttt{/health}, and deployment on Render.
+    \item Live demo: \href{https://diabetic-ckd-risk-app.onrender.com/}{diabetic-ckd-risk-app.onrender.com} \,|\, Code: \href{https://github.com/PanzerFaustAnan/diabetic-ckd-risk-app}{github.com/PanzerFaustAnan/diabetic-ckd-risk-app}
+%%% ===== END (ckd-project-links) =====
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -274,9 +287,9 @@ Computer Science graduate with hands-on machine learning experience in PyTorch, 
     {Research Assistant --- Medical Imaging \& Generative Models}{Dhaka, Bangladesh}
     {Supervisor: Tonmoy Hossain Dihan, PhD}{Feb 2025 -- Present}
 \resumeItemListStart
-    \item Implemented a Conditional VAE in PyTorch with a $\beta$-weighted KL term to mitigate posterior collapse and improve latent-space utilization.
-    \item Prototyped deformable image registration combining a MedSigLIP (SigLIP-based) encoder with VoxelMorph-style networks, including pairwise alignment, custom registration losses, and displacement-field analysis (early-stage research code on GitHub).
-    \item Dissected the SynthSeg synthetic-image generation pipeline in NumPy/SciPy and benchmarked SynthSeg v1/v2 against FastSurfer on 20 Mindboggle-101 subjects (Dice, HD95, ASSD).
+    \item Implemented a Conditional VAE in PyTorch with a $\beta$-weighted KL term to mitigate posterior collapse.
+    \item Prototyped deformable image registration combining a MedSigLIP encoder with VoxelMorph-style networks (custom losses, displacement-field analysis; early-stage code).
+    \item Dissected the SynthSeg image-generation pipeline and benchmarked SynthSeg v1/v2 against FastSurfer on 20 Mindboggle-101 subjects (Dice, HD95, ASSD).
     \item Code: \href{https://github.com/PanzerFaustAnan/vision-works}{github.com/PanzerFaustAnan/vision-works}
 \resumeItemListEnd
 
@@ -286,9 +299,8 @@ Computer Science graduate with hands-on machine learning experience in PyTorch, 
     {B.Sc. Thesis --- Prognosticating CKD Progression in Diabetic Patients}{Dhaka, Bangladesh}
     {Principal Investigator: Asst. Prof. Taslim Taher}{Mar 2024 -- Jan 2025}
 \resumeItemListStart
-    \item Led a collaborative research project with {BIRDEM General Hospital} to model diabetic patients' progression to chronic kidney disease (CKD) under nephrologist supervision.
-    \item Designed and curated a non-invasive, demography-based dataset; performed statistical analysis and machine learning modeling to predict CKD progression.
-    \item Built and compared 8 classifiers to predict CKD progression from 20 non-invasive questionnaire features. The best single-split result (Random Forest, AUC 0.91, 80 test patients) proved optimistic under later nested patient-level cross-validation (AUC $\approx$ 0.75; see Projects).
+    \item Led a collaborative project with {BIRDEM General Hospital}, under nephrologist supervision, to model diabetic patients' progression to chronic kidney disease (CKD); designed and curated the 400-patient, non-invasive dataset.
+    \item Compared 8 classifiers on 20 questionnaire features. The best single-split result (Random Forest, AUC 0.91, 80 test patients) proved optimistic under later nested patient-level cross-validation (AUC $\approx$ 0.75), which became the medRxiv preprint below [2].
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -307,6 +319,14 @@ Computer Science graduate with hands-on machine learning experience in PyTorch, 
 
 \end{enumerate}
 
+\textbf{Preprint \& Submitted}
+\begin{enumerate}[resume, leftmargin=1.5em, itemsep=4pt, label={[\arabic*]}]
+
+\item First author, \textbf{medRxiv preprint} (2026), submitted to \textbf{PLOS ONE} \textbf{``Classifying chronic kidney disease from non-invasive questionnaire features in adults with long-standing diabetes in Bangladesh: model development, internal validation and the limits of small-sample evidence.''} DOI: \href{https://www.medrxiv.org/content/10.64898/2026.11.19.26368470v1}{10.64898/2026.11.19.26368470}. 
+\newline Code: \href{https://github.com/PanzerFaustAnan/diabetic-ckd-questionnaire-evaluation}{github.com/PanzerFaustAnan/diabetic-ckd-questionnaire-evaluation}.
+
+\end{enumerate}
+
 \vspace{-2mm}
 % -------------------------------------------------------------
 
@@ -321,8 +341,13 @@ Computer Science graduate with hands-on machine learning experience in PyTorch, 
     % \item Validated, cleaned and transformed field-force data (ETL-style) using SQL, Python and Excel so that reports and operational decisions draw on consistent inputs.
     % \item Documented data definitions and reporting processes, presented findings to senior stakeholders while working with cross-functional teams on the group's ERP and field-force products.
 
-    \item Built Power BI dashboards tracking KPIs (orders, onboarding, disbursement) from the field-force app for multiple departments, and presented findings to senior stakeholders to support operational decisions.
-    \item Validated, cleaned and transformed field-force data (ETL-style) with SQL, Python and Excel to keep reports consistent; documented data definitions and reporting processes while working with cross-functional teams on the group's ERP and field-force products.
+%%% ===== NEW (anwar-bullets) - delete this block to drop the change =====
+    \item Built Power BI dashboards tracking KPIs (orders, onboarding, disbursement) from the field-force app and presented findings to senior stakeholders.
+    \item Cleaned and transformed field-force data (ETL-style) with SQL, Python and Excel and documented data definitions, working with cross-functional teams on the group's ERP and field-force products.
+%%% ===== OLD (anwar-bullets) - uncomment this block (and delete the NEW one) to restore =====
+%     \item Built Power BI dashboards tracking KPIs (orders, onboarding, disbursement) from the field-force app for multiple departments, and presented findings to senior stakeholders to support operational decisions.
+%     \item Validated, cleaned and transformed field-force data (ETL-style) with SQL, Python and Excel to keep reports consistent; documented data definitions and reporting processes while working with cross-functional teams on the group's ERP and field-force products.
+%%% ===== END (anwar-bullets) =====
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -341,7 +366,11 @@ Computer Science graduate with hands-on machine learning experience in PyTorch, 
   {}
   {Nov 2026}
   \resumeItemListStart
-    \item Covered: transformer architecture, LLM project lifecycle, prompt engineering, fine-tuning (instruction tuning, PEFT/LoRA), RLHF, model evaluation, and LLM-powered applications
+%%% ===== NEW (cert-genai) - delete this block to drop the change =====
+    \item Covered: transformers, prompt engineering, fine-tuning (PEFT/LoRA), RLHF, LLM evaluation and LLM-powered applications
+%%% ===== OLD (cert-genai) - uncomment this block (and delete the NEW one) to restore =====
+%     \item Covered: transformer architecture, LLM project lifecycle, prompt engineering, fine-tuning (instruction tuning, PEFT/LoRA), RLHF, model evaluation, and LLM-powered applications
+%%% ===== END (cert-genai) =====
   \resumeItemListEnd
 
 \resumeProject
@@ -349,9 +378,13 @@ Computer Science graduate with hands-on machine learning experience in PyTorch, 
   {freeCodeCamp}
   {}
   {Oct 2026}
-  \resumeItemListStart
-    \item Covered: PostgreSQL \& database design/development, Bash scripting, Git/GitHub, CI/CD fundamentals
-  \resumeItemListEnd
+%%% ===== NEW (cert-sql) - delete this block to drop the change =====
+% (description removed to save space)
+%%% ===== OLD (cert-sql) - uncomment this block (and delete the NEW one) to restore =====
+%   \resumeItemListStart
+%     \item Covered: PostgreSQL \& database design/development, Bash scripting, Git/GitHub, CI/CD fundamentals
+%   \resumeItemListEnd
+%%% ===== END (cert-sql) =====
 
 \resumeSubHeadingListEnd
 \vspace{-4mm}
@@ -366,22 +399,32 @@ Computer Science graduate with hands-on machine learning experience in PyTorch, 
 {B.Sc in Computer Science and Engineering}{Dec 2020 -- Jan 2025}
 \resumeItemListStart
 \item GPA: 3.66/4.00
-\item Relevant Coursework: Machine Learning, Deep Learning \& Fuzzy Logic, Data Analytics, Medical Image Processing, Algorithms \& Data Structures, Database Management Systems, Linear Algebra
+%%% ===== NEW (edu-coursework) - delete this block to drop the change =====
+\item Relevant Coursework: Machine Learning, Deep Learning \& Fuzzy Logic, Data Analytics, Medical Image Processing, Algorithms, DBMS, Linear Algebra
+%%% ===== OLD (edu-coursework) - uncomment this block (and delete the NEW one) to restore =====
+% \item Relevant Coursework: Machine Learning, Deep Learning \& Fuzzy Logic, Data Analytics, Medical Image Processing, Algorithms \& Data Structures, Database Management Systems, Linear Algebra
+%%% ===== END (edu-coursework) =====
 \resumeItemListEnd
 
+%%% ===== NEW (edu-schools) - delete this block to drop the change =====
 \resumeSubheading
-{Notre Dame College}{Dhaka}
-{Higher Secondary School Certificate}{2018}
-\resumeItemListStart
-\item GPA: 5.00/5.00
-\resumeItemListEnd
-
-\resumeSubheading
-{BAF Shaheen College Kurmitola}{Dhaka}
-{Secondary School Certificate}{2016}
-\resumeItemListStart
-\item GPA: 5.00/5.00
-\resumeItemListEnd
+{Notre Dame College (HSC, 2018) \& BAF Shaheen College Kurmitola (SSC, 2016)}{Dhaka}
+{GPA 5.00/5.00 in both}{2016--2018}
+%%% ===== OLD (edu-schools) - uncomment this block (and delete the NEW one) to restore =====
+% \resumeSubheading
+% {Notre Dame College}{Dhaka}
+% {Higher Secondary School Certificate}{2018}
+% \resumeItemListStart
+% \item GPA: 5.00/5.00
+% \resumeItemListEnd
+%
+% \resumeSubheading
+% {BAF Shaheen College Kurmitola}{Dhaka}
+% {Secondary School Certificate}{2016}
+% \resumeItemListStart
+% \item GPA: 5.00/5.00
+% \resumeItemListEnd
+%%% ===== END (edu-schools) =====
 
 \resumeSubHeadingListEnd
 \vspace{-4mm}
@@ -440,24 +483,28 @@ Computer Science graduate with hands-on machine learning experience in PyTorch, 
 
 
 % -------------------------------------------------------------
-\section{\textbf{Awards and Scholarships}}
-\vspace{2mm}
-\resumeSubHeadingListStart
+% \section{\textbf{Awards and Scholarships}}
+% \vspace{2mm}
+% \resumeSubHeadingListStart
 
-\resumePOR
-{}
-{AUST CSE Department Merit-based waivers \\ \textit{Ranked in top 7\% in 1st, 6th, and 8th semesters}}
-{2021--2024}
+% \resumePOR
+% {}
+% %%% ===== NEW (awards-waiver) - delete this block to drop the change =====
+% {AUST CSE Department merit-based waivers (top 7\% in 1st, 6th and 8th semesters)}
+% %%% ===== OLD (awards-waiver) - uncomment this block (and delete the NEW one) to restore =====
+% % {AUST CSE Department Merit-based waivers \\ \textit{Ranked in top 7\% in 1st, 6th, and 8th semesters}}
+% %%% ===== END (awards-waiver) =====
+% {2021--2024}
 
-\vspace{1.5mm}
+% \vspace{1.5mm}
 
-\resumePOR
-{}
-{Government Merit Scholarship, Ministry of Education, Bangladesh}
-{2016, 2018}
+% \resumePOR
+% {}
+% {Government Merit Scholarship, Ministry of Education, Bangladesh}
+% {2016, 2018}
 
-\resumeSubHeadingListEnd
-\vspace{-4mm}
+% \resumeSubHeadingListEnd
+%\vspace{-2mm}
 
 % % -------------------------------------------------------------
 % \section{\textbf{Leadership \& Activities}}
